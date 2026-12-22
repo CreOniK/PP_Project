@@ -1,0 +1,18 @@
+# Нормализация переводов строк
+* text=auto
+
+*.cs      text diff=csharp
+*.xaml    text
+*.csproj  text
+*.sln     text eol=crlf
+*.config  text
+*.md      text
+
+# Бинарные файлы
+*.mdf     binary
+*.ldf     binary
+*.png     binary
+*.jpg     binary
+*.docx    binary
+*.doc     binary
+*.pptx    binary
