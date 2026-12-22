@@ -1,0 +1,512 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+    <Schema Namespace="Хранилище BoilerAssemblyDBModel" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+        <EntityType Name="AssemblyLog">
+          <Key>
+            <PropertyRef Name="ID_Log" />
+          </Key>
+          <Property Name="ID_Log" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="ID_Boiler" Type="int" Nullable="false" />
+          <Property Name="OperationName" Type="nvarchar" MaxLength="150" Nullable="false" />
+          <Property Name="StandardHours" Type="decimal" Precision="5" Scale="2" />
+          <Property Name="ActualDateTime" Type="datetime" Nullable="false" />
+          <Property Name="ActualHours" Type="decimal" Precision="5" Scale="2" Nullable="false" />
+          <Property Name="ID_Employee" Type="int" Nullable="false" />
+          <Property Name="CurrentStatus" Type="nvarchar" MaxLength="30" Nullable="false" />
+          <Property Name="IsDefect" Type="bit" Nullable="false" />
+          <Property Name="DefectDescription" Type="nvarchar" MaxLength="500" />
+          <Property Name="CreatedAt" Type="datetime" Nullable="false" />
+          <Property Name="UpdatedAt" Type="datetime" />
+        </EntityType>
+        <EntityType Name="BoilerComponents">
+          <Key>
+            <PropertyRef Name="ID_BoilerComponent" />
+          </Key>
+          <Property Name="ID_BoilerComponent" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="ID_Boiler" Type="int" Nullable="false" />
+          <Property Name="ID_Component" Type="int" Nullable="false" />
+          <Property Name="RequiredQuantity" Type="decimal" Precision="12" Scale="3" Nullable="false" />
+          <Property Name="ActualUsed" Type="decimal" Precision="12" Scale="3" Nullable="false" />
+        </EntityType>
+        <EntityType Name="BoilerModels">
+          <Key>
+            <PropertyRef Name="ID_Model" />
+          </Key>
+          <Property Name="ID_Model" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="ModelName" Type="nvarchar" MaxLength="100" Nullable="false" />
+          <Property Name="PowerKW" Type="decimal" Precision="8" Scale="2" />
+          <Property Name="BoilerType" Type="nvarchar" MaxLength="30" />
+        </EntityType>
+        <EntityType Name="Boilers">
+          <Key>
+            <PropertyRef Name="ID_Boiler" />
+          </Key>
+          <Property Name="ID_Boiler" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="SerialNumber" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="StartDate" Type="date" Nullable="false" />
+          <Property Name="ID_Model" Type="int" Nullable="false" />
+          <Property Name="ID_Master" Type="int" />
+        </EntityType>
+        <EntityType Name="Components">
+          <Key>
+            <PropertyRef Name="ID_Component" />
+          </Key>
+          <Property Name="ID_Component" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="PartNumber" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="ComponentName" Type="nvarchar" MaxLength="200" Nullable="false" />
+          <Property Name="ComponentType" Type="nvarchar" MaxLength="50" />
+          <Property Name="Unit" Type="nvarchar" MaxLength="10" Nullable="false" />
+          <Property Name="CurrentStock" Type="decimal" Precision="12" Scale="3" Nullable="false" />
+          <Property Name="ID_Warehouse" Type="int" />
+        </EntityType>
+        <EntityType Name="Employees">
+          <Key>
+            <PropertyRef Name="ID_Employee" />
+          </Key>
+          <Property Name="ID_Employee" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="FullName" Type="nvarchar" MaxLength="150" Nullable="false" />
+          <Property Name="Position" Type="nvarchar" MaxLength="100" />
+          <Property Name="Profession" Type="nvarchar" MaxLength="50" />
+          <Property Name="Logins" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="PasswordHash" Type="nvarchar" MaxLength="100" Nullable="false" />
+          <Property Name="UserRole" Type="nvarchar" MaxLength="30" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Warehouses">
+          <Key>
+            <PropertyRef Name="ID_Warehouse" />
+          </Key>
+          <Property Name="ID_Warehouse" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="WarehouseName" Type="nvarchar" MaxLength="100" Nullable="false" />
+          <Property Name="Location" Type="nvarchar" MaxLength="200" />
+        </EntityType>
+        <Association Name="FK_AssemblyLog_Boilers">
+          <End Role="Boilers" Type="Self.Boilers" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="AssemblyLog" Type="Self.AssemblyLog" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Boilers">
+              <PropertyRef Name="ID_Boiler" />
+            </Principal>
+            <Dependent Role="AssemblyLog">
+              <PropertyRef Name="ID_Boiler" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_BoilerComponents_Boilers">
+          <End Role="Boilers" Type="Self.Boilers" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="BoilerComponents" Type="Self.BoilerComponents" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Boilers">
+              <PropertyRef Name="ID_Boiler" />
+            </Principal>
+            <Dependent Role="BoilerComponents">
+              <PropertyRef Name="ID_Boiler" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_BoilerComponents_Components">
+          <End Role="Components" Type="Self.Components" Multiplicity="1" />
+          <End Role="BoilerComponents" Type="Self.BoilerComponents" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Components">
+              <PropertyRef Name="ID_Component" />
+            </Principal>
+            <Dependent Role="BoilerComponents">
+              <PropertyRef Name="ID_Component" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Boilers_BoilerModels">
+          <End Role="BoilerModels" Type="Self.BoilerModels" Multiplicity="1" />
+          <End Role="Boilers" Type="Self.Boilers" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="BoilerModels">
+              <PropertyRef Name="ID_Model" />
+            </Principal>
+            <Dependent Role="Boilers">
+              <PropertyRef Name="ID_Model" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Boilers_Employees">
+          <End Role="Employees" Type="Self.Employees" Multiplicity="0..1" />
+          <End Role="Boilers" Type="Self.Boilers" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Employees">
+              <PropertyRef Name="ID_Employee" />
+            </Principal>
+            <Dependent Role="Boilers">
+              <PropertyRef Name="ID_Master" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Components_Warehouses">
+          <End Role="Warehouses" Type="Self.Warehouses" Multiplicity="0..1" />
+          <End Role="Components" Type="Self.Components" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Warehouses">
+              <PropertyRef Name="ID_Warehouse" />
+            </Principal>
+            <Dependent Role="Components">
+              <PropertyRef Name="ID_Warehouse" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="Хранилище BoilerAssemblyDBModelContainer">
+          <EntitySet Name="AssemblyLog" EntityType="Self.AssemblyLog" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="BoilerComponents" EntityType="Self.BoilerComponents" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="BoilerModels" EntityType="Self.BoilerModels" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Boilers" EntityType="Self.Boilers" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Components" EntityType="Self.Components" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Employees" EntityType="Self.Employees" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Warehouses" EntityType="Self.Warehouses" Schema="dbo" store:Type="Tables" />
+          <AssociationSet Name="FK_AssemblyLog_Boilers" Association="Self.FK_AssemblyLog_Boilers">
+            <End Role="Boilers" EntitySet="Boilers" />
+            <End Role="AssemblyLog" EntitySet="AssemblyLog" />
+          </AssociationSet>
+          <AssociationSet Name="FK_BoilerComponents_Boilers" Association="Self.FK_BoilerComponents_Boilers">
+            <End Role="Boilers" EntitySet="Boilers" />
+            <End Role="BoilerComponents" EntitySet="BoilerComponents" />
+          </AssociationSet>
+          <AssociationSet Name="FK_BoilerComponents_Components" Association="Self.FK_BoilerComponents_Components">
+            <End Role="Components" EntitySet="Components" />
+            <End Role="BoilerComponents" EntitySet="BoilerComponents" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Boilers_BoilerModels" Association="Self.FK_Boilers_BoilerModels">
+            <End Role="BoilerModels" EntitySet="BoilerModels" />
+            <End Role="Boilers" EntitySet="Boilers" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Boilers_Employees" Association="Self.FK_Boilers_Employees">
+            <End Role="Employees" EntitySet="Employees" />
+            <End Role="Boilers" EntitySet="Boilers" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Components_Warehouses" Association="Self.FK_Components_Warehouses">
+            <End Role="Warehouses" EntitySet="Warehouses" />
+            <End Role="Components" EntitySet="Components" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema></edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="BoilerAssemblyDBModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+        <EntityType Name="AssemblyLog">
+          <Key>
+            <PropertyRef Name="ID_Log" />
+          </Key>
+          <Property Name="ID_Log" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="ID_Boiler" Type="Int32" Nullable="false" />
+          <Property Name="OperationName" Type="String" MaxLength="150" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="StandardHours" Type="Decimal" Precision="5" Scale="2" />
+          <Property Name="ActualDateTime" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="ActualHours" Type="Decimal" Precision="5" Scale="2" Nullable="false" />
+          <Property Name="ID_Employee" Type="Int32" Nullable="false" />
+          <Property Name="CurrentStatus" Type="String" MaxLength="30" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="IsDefect" Type="Boolean" Nullable="false" />
+          <Property Name="DefectDescription" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="Boilers" Relationship="Self.FK_AssemblyLog_Boilers" FromRole="AssemblyLog" ToRole="Boilers" />
+          <Property Name="CreatedAt" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="UpdatedAt" Type="DateTime" Precision="3" />
+        </EntityType>
+        <EntityType Name="BoilerComponents">
+          <Key>
+            <PropertyRef Name="ID_BoilerComponent" />
+          </Key>
+          <Property Name="ID_BoilerComponent" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="ID_Boiler" Type="Int32" Nullable="false" />
+          <Property Name="ID_Component" Type="Int32" Nullable="false" />
+          <Property Name="RequiredQuantity" Type="Decimal" Precision="12" Scale="3" Nullable="false" />
+          <Property Name="ActualUsed" Type="Decimal" Precision="12" Scale="3" Nullable="false" />
+          <NavigationProperty Name="Boilers" Relationship="Self.FK_BoilerComponents_Boilers" FromRole="BoilerComponents" ToRole="Boilers" />
+          <NavigationProperty Name="Components" Relationship="Self.FK_BoilerComponents_Components" FromRole="BoilerComponents" ToRole="Components" />
+        </EntityType>
+        <EntityType Name="BoilerModels">
+          <Key>
+            <PropertyRef Name="ID_Model" />
+          </Key>
+          <Property Name="ID_Model" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="ModelName" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="PowerKW" Type="Decimal" Precision="8" Scale="2" />
+          <Property Name="BoilerType" Type="String" MaxLength="30" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="Boilers" Relationship="Self.FK_Boilers_BoilerModels" FromRole="BoilerModels" ToRole="Boilers" />
+        </EntityType>
+        <EntityType Name="Boilers">
+          <Key>
+            <PropertyRef Name="ID_Boiler" />
+          </Key>
+          <Property Name="ID_Boiler" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="SerialNumber" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="StartDate" Type="DateTime" Nullable="false" Precision="0" />
+          <Property Name="ID_Model" Type="Int32" Nullable="false" />
+          <Property Name="ID_Master" Type="Int32" />
+          <NavigationProperty Name="AssemblyLog" Relationship="Self.FK_AssemblyLog_Boilers" FromRole="Boilers" ToRole="AssemblyLog" />
+          <NavigationProperty Name="BoilerComponents" Relationship="Self.FK_BoilerComponents_Boilers" FromRole="Boilers" ToRole="BoilerComponents" />
+          <NavigationProperty Name="BoilerModels" Relationship="Self.FK_Boilers_BoilerModels" FromRole="Boilers" ToRole="BoilerModels" />
+          <NavigationProperty Name="Employees" Relationship="Self.FK_Boilers_Employees" FromRole="Boilers" ToRole="Employees" />
+        </EntityType>
+        <EntityType Name="Components">
+          <Key>
+            <PropertyRef Name="ID_Component" />
+          </Key>
+          <Property Name="ID_Component" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="PartNumber" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="ComponentName" Type="String" MaxLength="200" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="ComponentType" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="Unit" Type="String" MaxLength="10" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="CurrentStock" Type="Decimal" Precision="12" Scale="3" Nullable="false" />
+          <Property Name="ID_Warehouse" Type="Int32" />
+          <NavigationProperty Name="BoilerComponents" Relationship="Self.FK_BoilerComponents_Components" FromRole="Components" ToRole="BoilerComponents" />
+          <NavigationProperty Name="Warehouses" Relationship="Self.FK_Components_Warehouses" FromRole="Components" ToRole="Warehouses" />
+        </EntityType>
+        <EntityType Name="Employees">
+          <Key>
+            <PropertyRef Name="ID_Employee" />
+          </Key>
+          <Property Name="ID_Employee" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="FullName" Type="String" MaxLength="150" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Position" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="Profession" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="Logins" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="PasswordHash" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="UserRole" Type="String" MaxLength="30" FixedLength="false" Unicode="true" Nullable="false" />
+          <NavigationProperty Name="Boilers" Relationship="Self.FK_Boilers_Employees" FromRole="Employees" ToRole="Boilers" />
+        </EntityType>
+        <EntityType Name="Warehouses">
+          <Key>
+            <PropertyRef Name="ID_Warehouse" />
+          </Key>
+          <Property Name="ID_Warehouse" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="WarehouseName" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Location" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="Components" Relationship="Self.FK_Components_Warehouses" FromRole="Warehouses" ToRole="Components" />
+        </EntityType>
+        <Association Name="FK_AssemblyLog_Boilers">
+          <End Role="Boilers" Type="Self.Boilers" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="AssemblyLog" Type="Self.AssemblyLog" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Boilers">
+              <PropertyRef Name="ID_Boiler" />
+            </Principal>
+            <Dependent Role="AssemblyLog">
+              <PropertyRef Name="ID_Boiler" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_BoilerComponents_Boilers">
+          <End Role="Boilers" Type="Self.Boilers" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="BoilerComponents" Type="Self.BoilerComponents" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Boilers">
+              <PropertyRef Name="ID_Boiler" />
+            </Principal>
+            <Dependent Role="BoilerComponents">
+              <PropertyRef Name="ID_Boiler" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_BoilerComponents_Components">
+          <End Role="Components" Type="Self.Components" Multiplicity="1" />
+          <End Role="BoilerComponents" Type="Self.BoilerComponents" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Components">
+              <PropertyRef Name="ID_Component" />
+            </Principal>
+            <Dependent Role="BoilerComponents">
+              <PropertyRef Name="ID_Component" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Boilers_BoilerModels">
+          <End Role="BoilerModels" Type="Self.BoilerModels" Multiplicity="1" />
+          <End Role="Boilers" Type="Self.Boilers" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="BoilerModels">
+              <PropertyRef Name="ID_Model" />
+            </Principal>
+            <Dependent Role="Boilers">
+              <PropertyRef Name="ID_Model" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Boilers_Employees">
+          <End Role="Employees" Type="Self.Employees" Multiplicity="0..1" />
+          <End Role="Boilers" Type="Self.Boilers" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Employees">
+              <PropertyRef Name="ID_Employee" />
+            </Principal>
+            <Dependent Role="Boilers">
+              <PropertyRef Name="ID_Master" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Components_Warehouses">
+          <End Role="Warehouses" Type="Self.Warehouses" Multiplicity="0..1" />
+          <End Role="Components" Type="Self.Components" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Warehouses">
+              <PropertyRef Name="ID_Warehouse" />
+            </Principal>
+            <Dependent Role="Components">
+              <PropertyRef Name="ID_Warehouse" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="BoilerAssemblyDBEntities" annotation:LazyLoadingEnabled="true">
+          <EntitySet Name="AssemblyLog" EntityType="Self.AssemblyLog" />
+          <EntitySet Name="BoilerComponents" EntityType="Self.BoilerComponents" />
+          <EntitySet Name="BoilerModels" EntityType="Self.BoilerModels" />
+          <EntitySet Name="Boilers" EntityType="Self.Boilers" />
+          <EntitySet Name="Components" EntityType="Self.Components" />
+          <EntitySet Name="Employees" EntityType="Self.Employees" />
+          <EntitySet Name="Warehouses" EntityType="Self.Warehouses" />
+          <AssociationSet Name="FK_AssemblyLog_Boilers" Association="Self.FK_AssemblyLog_Boilers">
+            <End Role="Boilers" EntitySet="Boilers" />
+            <End Role="AssemblyLog" EntitySet="AssemblyLog" />
+          </AssociationSet>
+          <AssociationSet Name="FK_BoilerComponents_Boilers" Association="Self.FK_BoilerComponents_Boilers">
+            <End Role="Boilers" EntitySet="Boilers" />
+            <End Role="BoilerComponents" EntitySet="BoilerComponents" />
+          </AssociationSet>
+          <AssociationSet Name="FK_BoilerComponents_Components" Association="Self.FK_BoilerComponents_Components">
+            <End Role="Components" EntitySet="Components" />
+            <End Role="BoilerComponents" EntitySet="BoilerComponents" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Boilers_BoilerModels" Association="Self.FK_Boilers_BoilerModels">
+            <End Role="BoilerModels" EntitySet="BoilerModels" />
+            <End Role="Boilers" EntitySet="Boilers" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Boilers_Employees" Association="Self.FK_Boilers_Employees">
+            <End Role="Employees" EntitySet="Employees" />
+            <End Role="Boilers" EntitySet="Boilers" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Components_Warehouses" Association="Self.FK_Components_Warehouses">
+            <End Role="Warehouses" EntitySet="Warehouses" />
+            <End Role="Components" EntitySet="Components" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="Хранилище BoilerAssemblyDBModelContainer" CdmEntityContainer="BoilerAssemblyDBEntities">
+          <EntitySetMapping Name="AssemblyLog">
+            <EntityTypeMapping TypeName="BoilerAssemblyDBModel.AssemblyLog">
+              <MappingFragment StoreEntitySet="AssemblyLog">
+                <ScalarProperty Name="UpdatedAt" ColumnName="UpdatedAt" />
+                <ScalarProperty Name="CreatedAt" ColumnName="CreatedAt" />
+                <ScalarProperty Name="ID_Log" ColumnName="ID_Log" />
+                <ScalarProperty Name="ID_Boiler" ColumnName="ID_Boiler" />
+                <ScalarProperty Name="OperationName" ColumnName="OperationName" />
+                <ScalarProperty Name="StandardHours" ColumnName="StandardHours" />
+                <ScalarProperty Name="ActualDateTime" ColumnName="ActualDateTime" />
+                <ScalarProperty Name="ActualHours" ColumnName="ActualHours" />
+                <ScalarProperty Name="ID_Employee" ColumnName="ID_Employee" />
+                <ScalarProperty Name="CurrentStatus" ColumnName="CurrentStatus" />
+                <ScalarProperty Name="IsDefect" ColumnName="IsDefect" />
+                <ScalarProperty Name="DefectDescription" ColumnName="DefectDescription" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="BoilerComponents">
+            <EntityTypeMapping TypeName="BoilerAssemblyDBModel.BoilerComponents">
+              <MappingFragment StoreEntitySet="BoilerComponents">
+                <ScalarProperty Name="ID_BoilerComponent" ColumnName="ID_BoilerComponent" />
+                <ScalarProperty Name="ID_Boiler" ColumnName="ID_Boiler" />
+                <ScalarProperty Name="ID_Component" ColumnName="ID_Component" />
+                <ScalarProperty Name="RequiredQuantity" ColumnName="RequiredQuantity" />
+                <ScalarProperty Name="ActualUsed" ColumnName="ActualUsed" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="BoilerModels">
+            <EntityTypeMapping TypeName="BoilerAssemblyDBModel.BoilerModels">
+              <MappingFragment StoreEntitySet="BoilerModels">
+                <ScalarProperty Name="ID_Model" ColumnName="ID_Model" />
+                <ScalarProperty Name="ModelName" ColumnName="ModelName" />
+                <ScalarProperty Name="PowerKW" ColumnName="PowerKW" />
+                <ScalarProperty Name="BoilerType" ColumnName="BoilerType" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Boilers">
+            <EntityTypeMapping TypeName="BoilerAssemblyDBModel.Boilers">
+              <MappingFragment StoreEntitySet="Boilers">
+                <ScalarProperty Name="ID_Boiler" ColumnName="ID_Boiler" />
+                <ScalarProperty Name="SerialNumber" ColumnName="SerialNumber" />
+                <ScalarProperty Name="StartDate" ColumnName="StartDate" />
+                <ScalarProperty Name="ID_Model" ColumnName="ID_Model" />
+                <ScalarProperty Name="ID_Master" ColumnName="ID_Master" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Components">
+            <EntityTypeMapping TypeName="BoilerAssemblyDBModel.Components">
+              <MappingFragment StoreEntitySet="Components">
+                <ScalarProperty Name="ID_Component" ColumnName="ID_Component" />
+                <ScalarProperty Name="PartNumber" ColumnName="PartNumber" />
+                <ScalarProperty Name="ComponentName" ColumnName="ComponentName" />
+                <ScalarProperty Name="ComponentType" ColumnName="ComponentType" />
+                <ScalarProperty Name="Unit" ColumnName="Unit" />
+                <ScalarProperty Name="CurrentStock" ColumnName="CurrentStock" />
+                <ScalarProperty Name="ID_Warehouse" ColumnName="ID_Warehouse" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Employees">
+            <EntityTypeMapping TypeName="BoilerAssemblyDBModel.Employees">
+              <MappingFragment StoreEntitySet="Employees">
+                <ScalarProperty Name="ID_Employee" ColumnName="ID_Employee" />
+                <ScalarProperty Name="FullName" ColumnName="FullName" />
+                <ScalarProperty Name="Position" ColumnName="Position" />
+                <ScalarProperty Name="Profession" ColumnName="Profession" />
+                <ScalarProperty Name="Logins" ColumnName="Logins" />
+                <ScalarProperty Name="PasswordHash" ColumnName="PasswordHash" />
+                <ScalarProperty Name="UserRole" ColumnName="UserRole" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Warehouses">
+            <EntityTypeMapping TypeName="BoilerAssemblyDBModel.Warehouses">
+              <MappingFragment StoreEntitySet="Warehouses">
+                <ScalarProperty Name="ID_Warehouse" ColumnName="ID_Warehouse" />
+                <ScalarProperty Name="WarehouseName" ColumnName="WarehouseName" />
+                <ScalarProperty Name="Location" ColumnName="Location" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="true" />
+        <DesignerProperty Name="EnablePluralization" Value="false" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="true" />
+        <DesignerProperty Name="UseLegacyProvider" Value="false" />
+        <DesignerProperty Name="CodeGenerationStrategy" Value="Нет" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams></Diagrams>
+  </Designer>
+</edmx:Edmx>

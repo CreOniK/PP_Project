@@ -1,0 +1,76 @@
+﻿<Page x:Class="PP_Project.Pages.BoilersPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      Title="Котлы" Loaded="Page_Loaded"
+      Background="#ECF0F1">
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Text="📋 Управление котлами" FontSize="24" FontWeight="Bold" 
+                   Foreground="#2C3E50" Margin="0,0,0,20"/>
+
+        <!-- Панель фильтрации и кнопок -->
+        <Border Grid.Row="1" Background="White" CornerRadius="8" Padding="15" Margin="0,0,0,20">
+            <WrapPanel>
+                <WrapPanel.Resources>
+                    <Style TargetType="Button">
+                        <Setter Property="Margin" Value="5,0"/>
+                        <Setter Property="Padding" Value="12,6"/>
+                        <Setter Property="Background" Value="#3498DB"/>
+                        <Setter Property="Foreground" Value="White"/>
+                        <Setter Property="BorderThickness" Value="0"/>
+                        <Setter Property="Cursor" Value="Hand"/>
+                        <Setter Property="FontSize" Value="13"/>
+                    </Style>
+                </WrapPanel.Resources>
+
+                <TextBlock Text="Модель:" VerticalAlignment="Center" Margin="0,0,10,0"/>
+                <TextBox x:Name="ModelFilterBox" Width="200" VerticalAlignment="Center" 
+                         Padding="5" Margin="0,0,10,0" TextChanged="ModelFilterBox_TextChanged"/>
+
+                <Button x:Name="AddBoilerBtn" Content="+ Добавить котёл" Background="#27AE60" 
+                        Click="AddBoilerBtn_Click"/>
+                <Button x:Name="RefreshBtn" Content="🔄 Обновить" Click="RefreshBtn_Click"/>
+                <Button x:Name="ExportBtn" Content="📊 Экспорт" Background="#3498DB" Click="ExportBtn_Click"/>
+            </WrapPanel>
+        </Border>
+
+        <!-- Таблица котлов -->
+        <DataGrid x:Name="BoilersGrid" Grid.Row="2" AutoGenerateColumns="False" 
+                  Background="White" BorderBrush="#BDC3C7" 
+                  RowBackground="White" AlternatingRowBackground="#F9F9F9"
+                  FontSize="13" IsReadOnly="True"
+                  ScrollViewer.HorizontalScrollBarVisibility="Auto"
+                  ScrollViewer.VerticalScrollBarVisibility="Auto"
+                  SelectionMode="Extended"
+                  SelectionUnit="FullRow">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="ID" Binding="{Binding ID_Boiler}" Width="50"/>
+                <DataGridTextColumn Header="Заводской номер" Binding="{Binding SerialNumber}" Width="150"/>
+                <DataGridTextColumn Header="Модель" Binding="{Binding BoilerModels.ModelName}" Width="150"/>
+                <DataGridTextColumn Header="Дата запуска" Binding="{Binding StartDate, StringFormat='dd.MM.yyyy'}" Width="120"/>
+                <DataGridTemplateColumn Header="Действия" Width="120">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                                <Button x:Name="EditBoiler" Content="📝" Width="30" Height="28" 
+                                        Click="EditBoilerBtn_Click" Tag="{Binding}"
+                                        Background="#3498DB" Foreground="White" BorderThickness="0" Cursor="Hand"/>
+                                <Button x:Name="DeleteBoiler" Content="❌" Width="30" Height="28" Margin="5,0,0,0" 
+                                        Click="DeleteBoilerBtn_Click" Tag="{Binding}"
+                                        Background="#E74C3C" Foreground="White" BorderThickness="0" Cursor="Hand"/>
+                                <Button x:Name="ShowComponentsBoiler" Content="📦" Width="30" Height="28" Margin="5,0,0,0" 
+                                        Click="ShowComponentsBtn_Click" Tag="{Binding}"
+                                        Background="#27AE60" Foreground="White" BorderThickness="0" Cursor="Hand"/>
+                            </StackPanel>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
+            </DataGrid.Columns>
+        </DataGrid>
+    </Grid>
+</Page>

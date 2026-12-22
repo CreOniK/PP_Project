@@ -1,0 +1,127 @@
+﻿<Page x:Class="PP_Project.Pages.AddEditComponentPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      Title="Компонент"
+      Background="#ECF0F1"
+      Width="500" Height="Auto">
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock x:Name="TitleBlock" FontSize="24" FontWeight="Bold" 
+                   Foreground="#2C3E50" Margin="0,0,0,20" HorizontalAlignment="Center"/>
+
+        <!-- Артикул -->
+        <Border Grid.Row="1" Background="White" CornerRadius="8" Padding="15" Margin="0,0,0,15">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="120"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+                <TextBlock Text="Артикул:" FontWeight="Bold" VerticalAlignment="Center"/>
+                <TextBox x:Name="PartNumberBox" Grid.Column="1" Margin="10,0,0,0" 
+                         FontSize="14" Padding="8"/>
+            </Grid>
+        </Border>
+
+        <!-- Наименование -->
+        <Border Grid.Row="2" Background="White" CornerRadius="8" Padding="15" Margin="0,0,0,15">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="120"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+                <TextBlock Text="Наименование:" FontWeight="Bold" VerticalAlignment="Center"/>
+                <TextBox x:Name="ComponentNameBox" Grid.Column="1" Margin="10,0,0,0" 
+                         FontSize="14" Padding="8"/>
+            </Grid>
+        </Border>
+
+        <!-- Тип -->
+        <Border Grid.Row="3" Background="White" CornerRadius="8" Padding="15" Margin="0,0,0,15">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="120"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+                <TextBlock Text="Тип:" FontWeight="Bold" VerticalAlignment="Center"/>
+                <ComboBox x:Name="ComponentTypeBox" Grid.Column="1" Margin="10,0,0,0" 
+                          FontSize="14" Padding="8" IsEditable="True">
+                    <ComboBoxItem Content="Крепёж"/>
+                    <ComboBoxItem Content="Металлопрокат"/>
+                    <ComboBoxItem Content="Комплектующие"/>
+                    <ComboBoxItem Content="Горелочное оборудование"/>
+                    <ComboBoxItem Content="КИПиА"/>
+                    <ComboBoxItem Content="Лакокрасочные материалы"/>
+                    <ComboBoxItem Content="Упаковка"/>
+                    <ComboBoxItem Content="Расходные материалы"/>
+                    <ComboBoxItem Content="Прочее"/>
+                </ComboBox>
+            </Grid>
+        </Border>
+
+        <!-- Единица измерения -->
+        <Border Grid.Row="4" Background="White" CornerRadius="8" Padding="15" Margin="0,0,0,15">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="120"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+                <TextBlock Text="Ед. изм.:" FontWeight="Bold" VerticalAlignment="Center"/>
+                <ComboBox x:Name="UnitBox" Grid.Column="1" Margin="10,0,0,0" FontSize="14" Padding="8">
+                    <ComboBoxItem Content="шт"/>
+                    <ComboBoxItem Content="кг"/>
+                    <ComboBoxItem Content="м"/>
+                    <ComboBoxItem Content="л"/>
+                    <ComboBoxItem Content="компл"/>
+                </ComboBox>
+            </Grid>
+        </Border>
+
+        <!-- Остаток на складе -->
+        <Border Grid.Row="5" Background="White" CornerRadius="8" Padding="15" Margin="0,0,0,15">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="120"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+                <TextBlock Text="Остаток:" FontWeight="Bold" VerticalAlignment="Center"/>
+                <TextBox x:Name="CurrentStockBox" Grid.Column="1" Margin="10,0,0,0" 
+                         FontSize="14" Padding="8" Text="0"/>
+            </Grid>
+        </Border>
+
+        <!-- Склад -->
+        <Border Grid.Row="6" Background="White" CornerRadius="8" Padding="15" Margin="0,0,0,15">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="120"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+                <TextBlock Text="Склад:" FontWeight="Bold" VerticalAlignment="Center"/>
+                <ComboBox x:Name="WarehouseBox" Grid.Column="1" Margin="10,0,0,0" 
+                          DisplayMemberPath="WarehouseName" 
+                          SelectedValuePath="ID_Warehouse"
+                          FontSize="14" Padding="8"/>
+            </Grid>
+        </Border>
+
+        <!-- Кнопки -->
+        <StackPanel Grid.Row="7" Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,10">
+            <Button x:Name="SaveBtn" Content="💾 Сохранить" Width="120" Padding="10" 
+                    Background="#27AE60" Foreground="White" FontSize="14" 
+                    BorderThickness="0" Cursor="Hand" Margin="10" Click="SaveBtn_Click"/>
+            <Button x:Name="CancelBtn" Content="❌ Отмена" Width="120" Padding="10" 
+                    Background="#E74C3C" Foreground="White" FontSize="14" 
+                    BorderThickness="0" Cursor="Hand" Margin="10" Click="CancelBtn_Click"/>
+        </StackPanel>
+    </Grid>
+</Page>

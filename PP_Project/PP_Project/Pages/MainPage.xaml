@@ -1,0 +1,47 @@
+﻿<Page x:Class="PP_Project.Pages.MainPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      Title="Главная"
+      Background="#2C3E50">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+        <Border Grid.Row="0" Background="#34495E" Padding="15">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <TextBlock Text="🏭 Учёт сборки котлов" FontSize="20" FontWeight="Bold" Foreground="White" VerticalAlignment="Center"/>
+                <StackPanel Grid.Column="1" Orientation="Horizontal" HorizontalAlignment="Center">
+                    <Button x:Name="BoilersBtn" Content="Котлы" Margin="10,0" Padding="15,8"
+                    Background="Transparent" Foreground="White" FontSize="14"
+                    BorderThickness="0" Cursor="Hand" Click="BoilersBtn_Click"/>
+                    <Button x:Name="ComponentsBtn" Content="Компоненты" Margin="10,0" Padding="15,8"
+                    Background="Transparent" Foreground="White" FontSize="14"
+                    BorderThickness="0" Cursor="Hand" Click="ComponentsBtn_Click"/>
+                    <Button x:Name="AssemblyBtn" Content="Журнал сборки" Margin="10,0" Padding="15,8"
+                    Background="Transparent" Foreground="White" FontSize="14"
+                    BorderThickness="0" Cursor="Hand" Click="AssemblyBtn_Click"/>
+                    <Button x:Name="UsersBtn" Content="Пользователи" Margin="10,0" Padding="15,8"
+                    Background="Transparent" Foreground="White" FontSize="14"
+                    BorderThickness="0" Cursor="Hand" Click="UsersBtn_Click"
+                    Visibility="Collapsed"/>
+                </StackPanel>
+                <!-- Рамка вокруг пользователя -->
+                <Border Grid.Column="2" BorderBrush="#FFD700" BorderThickness="1" CornerRadius="8" 
+                Padding="8,4" Margin="0,0,15,0" Background="#2C3E50">
+                    <TextBlock Text="{Binding UserInfo}" Foreground="White" VerticalAlignment="Center"/>
+                </Border>
+                <Button x:Name="LogoutBtn" Grid.Column="3" Content="🚪 Выход" Padding="15,8"
+                Background="#E74C3C" Foreground="White" FontSize="14" BorderThickness="0" Cursor="Hand"
+                Click="LogoutBtn_Click"/>
+            </Grid>
+        </Border>
+        <Frame x:Name="ContentFrame" Grid.Row="1" NavigationUIVisibility="Hidden"/>
+    </Grid>
+</Page>
